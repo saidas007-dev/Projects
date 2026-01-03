@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Grandmaster Linux Chess</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+
+<div class="main-grid">
+    
+    <div class="panel left-panel">
+        <div class="logo-area">
+            <h2><i class="fas fa-chess-knight"></i> Linux Chess</h2>
+        </div>
+
+        <div class="player-card">
+            <div class="avatar ai-avatar"><i class="fas fa-robot"></i></div>
+            <div class="info">
+                <h3 id="opponent-name">Opponent</h3>
+                <span class="status-badge" id="ai-status">Waiting</span>
+            </div>
+            <div class="timer-box" id="timer-black">10:00</div>
+        </div>
+
+        <div class="pause-area">
+            <div class="vs-divider">VS</div>
+            <button id="btn-pause" class="btn-pause" onclick="togglePause()" disabled>
+                <i class="fas fa-pause"></i> Pause
+            </button>
+        </div>
+
+        <div class="player-card active">
+            <div class="avatar user-avatar"><i class="fas fa-user"></i></div>
+            <div class="info">
+                <h3>You (White)</h3>
+                <span class="status-badge">Online</span>
+            </div>
+            <div class="timer-box" id="timer-white">10:00</div>
+        </div>
+
+        <div class="turn-indicator" id="turn-display">White's Turn</div>
+    </div>
+
+    <div class="board-container">
+        <div id="error-banner" class="error-banner"></div>
+        
+        <div id="pause-overlay" class="pause-overlay" style="display: none;">
+            <div class="pause-msg">GAME PAUSED</div>
+        </div>
+
+        <div id="board" class="chessboard"></div>
+    </div>
+
+    <div class="panel right-panel">
+        <div class="control-section">
+            <h3><i class="fas fa-gamepad"></i> New Game</h3>
+            
+            <label>Mode</label>
+            <select id="game-mode">
+                <option value="PvP">Human vs Human</option>
+                <option value="PvAI">Human vs AI</option>
+            </select>
+
+            <label>AI Level</label>
+            <select id="ai-level">
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+            </select>
+
+            <div class="time-settings">
+                <div style="flex: 1;">
+                    <label>Time</label>
+                    <select id="time-control">
+                        <option value="600">10 Min</option>
+                        <option value="300">5 Min</option>
+                        <option value="180">3 Min</option>
+                    </select>
+                </div>
+                <div style="flex: 1;">
+                    <label>Increment</label>
+                    <select id="increment-control">
+                        <option value="0">None</option>
+                        <option value="2">2 Sec</option>
+                        <option value="5">5 Sec</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="btn-start" onclick="startGame()">Start Game</button>
+        </div>
+
+        <div class="history-section">
+            <h3><i class="fas fa-list-ol"></i> Moves</h3>
+            <div id="move-list" class="move-list"></div>
+        </div>
+
+        <div class="leaderboard-section">
+            <h3><i class="fas fa-trophy"></i> Recent Matches</h3>
+            <div id="leaderboard-list" class="db-list"></div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
